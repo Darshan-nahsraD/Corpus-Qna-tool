@@ -37,9 +37,7 @@ vector<string> getword(string sentence){
 
 Dict::Dict(){}
 
-Dict::~Dict(){
-    sr.~trie();    
-}
+Dict::~Dict() = default;
 
 void Dict::insert_sentence(int book_code, int page, int paragraph, int sentence_no, string sentence){
     vector<string> v=getword(sentence);
