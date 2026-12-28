@@ -307,14 +307,8 @@ class trienode{
         }
     }
     ~trienode(){
-        for (int i=0;i<53;i++){
-            if (arr[i]!=nullptr){
-                if (wordlist!=nullptr){
-                    delete wordlist;
-                }
-                delete arr[i];
-            }
-        }
+        delete wordlist;
+        for (int i=0;i<53;i++) delete arr[i];
     }
 };
 
@@ -396,7 +390,8 @@ class trie{
     }
     ~trie(){
        root=khtm(root);
-    //    csv->~csvtrie();
+       delete csv;
+       delete uwords;
     }
 };
 
